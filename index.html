@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meliyke & Berat Nişan Davetiyesi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital@0;1&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-soft: #fce4ec;
+            --pink-floral: #f06292;
+            --text-color: #5d4037;
+            --gold: #d4af37;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--pink-soft);
+            font-family: 'Playfair Display', serif;
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .invitation-card {
+            background: white;
+            max-width: 500px;
+            width: 90%;
+            margin: 20px;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            border: 2px solid var(--pink-soft);
+        }
+
+        /* Pembe Çiçek Desenleri (Dekoratif) */
+        .invitation-card::before, .invitation-card::after {
+            content: '✿';
+            font-size: 50px;
+            color: var(--pink-floral);
+            position: absolute;
+            opacity: 0.3;
+        }
+        .invitation-card::before { top: 10px; left: 10px; }
+        .invitation-card::after { bottom: 10px; right: 10px; }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--pink-floral);
+        }
+
+        .quote {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .details {
+            border-top: 1px solid var(--pink-soft);
+            border-bottom: 1px solid var(--pink-soft);
+            padding: 20px 0;
+            margin: 20px 0;
+        }
+
+        .date {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .time, .location {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+        /* Geri Sayım Sayacı */
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .countdown-item {
+            background: var(--pink-soft);
+            padding: 10px;
+            border-radius: 5px;
+            min-width: 60px;
+        }
+
+        .countdown-number {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--pink-floral);
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .map-link {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: var(--pink-floral);
+            font-weight: bold;
+            border-bottom: 1px solid var(--pink-floral);
+            transition: 0.3s;
+        }
+
+        .map-link:hover {
+            color: var(--text-color);
+            border-color: var(--text-color);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="invitation-card">
+        <p class="quote">"En güzel günümüzde sizleri aramızda görmekten mutluluk duyarız"</p>
+        
+        <h1>Meliyke & Berat</h1>
+        
+        <div class="details">
+            <div class="date">3 Mayıs 2026 Pazar</div>
+            <div class="time">Saat: 13.00 - 16.00</div>
+            
+            <div class="location">
+                <strong>Rabey Davet Evi</strong><br>
+                Malkoçoğlu Mah. Eski Edirne Asfaltı Cad. 835<br>
+                Sultangazi / İstanbul
+            </div>
+            
+            <a href="https://www.google.com/maps/search/?api=1&query=Rabey+Davet+Evi+Sultangazi" target="_blank" class="map-link">📍 Konum için tıklayınız</a>
+        </div>
+
+        <div id="countdown">
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">00</span>
+                <span class="countdown-label">Gün</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">00</span>
+                <span class="countdown-label">Saat</span>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">00</span>
+                <span class="countdown-label">Dak.</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hedef Tarih: 3 Mayıs 2026
+        const targetDate = new Date("May 3, 2026 13:00:00").getTime();
+
+        const updateCountdown = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+
+            if (distance < 0) {
+                clearInterval(updateCountdown);
+                document.getElementById("countdown").innerHTML = "<h3>Bugün Bizim Günümüz!</h3>";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
